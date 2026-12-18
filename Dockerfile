@@ -1,0 +1,8 @@
+FROM debian:12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl ca-certificates git bash ttyd nano \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL https://antigravity.google/cli/install.sh | bash
+ENV PATH="/root/.local/bin:/root/.antigravity/bin:${PATH}"
+EXPOSE 8080
+CMD ["sh","-c","ttyd -W -p 8080 -c \"$TTYD_USER:$TTYD_PASS\" bash"]
