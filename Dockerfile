@@ -2,8 +2,8 @@ FROM debian:12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl ca-certificates git bash nano \
     && rm -rf /var/lib/apt/lists/*
-RUN curl -fsSL -o /usr/local/bin/ttyd \
-    https://github.com/tsl0922/ttyd/releases/latest/download/ttyd.x86_64 \
+RUN ARCH=$(uname -m) && curl -fsSL -o /usr/local/bin/ttyd \
+    https://github.com/tsl0922/ttyd/releases/latest/download/ttyd.${ARCH} \
     && chmod +x /usr/local/bin/ttyd
 RUN curl -fsSL https://antigravity.google/cli/install.sh | bash
 ENV PATH="/root/.local/bin:/root/.antigravity/bin:${PATH}"
